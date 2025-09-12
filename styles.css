@@ -9,18 +9,44 @@ body {
     min-height: 100vh;
     color: #333;
 }
+body.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+
+}
+body.dark-mode #game-title {
+    color: white;
+}
+
+
+/* Estilo do botão de modo escuro */
+.dark-mode-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.stats {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #333;
+}
+
+body.dark-mode .stats {
+    color: #fff;
+}
+
 
 .container {
     text-align: center;
     max-width: 500px;
     width: 100%;
     padding: 20px;
-}
-
-h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #333;
 }
 
 .game-container {
