@@ -129,6 +129,53 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     }
+    const darkModeBtn = document.getElementById("dark-mode-btn");
+
+darkModeBtn.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
+
+    // Trocar o texto do botão dependendo do modo
+    if (document.body.classList.contains("dark-mode")) {
+        darkModeBtn.textContent = "Modo Claro";
+    } else {
+        darkModeBtn.textContent = "Modo Escuro";
+    }
+});
+//contador de vitoria
+function updateStatsDisplay() {
+    const wins = parseInt(localStorage.getItem("wins")) || 0;
+    const games = parseInt(localStorage.getItem("games")) || 0;
+
+    document.getElementById("wins").textContent = wins;
+    document.getElementById("games").textContent = games;
+
+    let percentage = games === 0 ? 0 : ((wins / games) * 100).toFixed(1);
+    document.getElementById("win-percentage").textContent = `${percentage}%`;
+}
+function registrarVitoria() {
+    let wins = parseInt(localStorage.getItem("wins")) || 0;
+    let games = parseInt(localStorage.getItem("games")) || 0;
+
+    localStorage.setItem("wins", wins + 1);
+    localStorage.setItem("games", games + 1);
+
+    updateStatsDisplay();
+    // Quando o jogador vencer:
+    registrarVitoria();
+}
+
+function registrarDerrota() {
+    let games = parseInt(localStorage.getItem("games")) || 0;
+
+    localStorage.setItem("games", games + 1);
+    updateStatsDisplay();
+    // Quando o jogador perder:
+    registrarDerrota();
+}
+
+
+
+
 
     // Verificar o palpite
     function checkGuess() {
@@ -216,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Atualizar display de letras usadas
     function updateUsedLetters() {
         if (usedLetters.size > 0) {
-            usedLettersContainer.textContent = 'Letras não usadas: ' +
+            usedLettersContainer.textContent = 'Letras usadas: ' +
                 [...usedLetters].sort().join(', ');
         }
     }
